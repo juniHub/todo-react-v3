@@ -36,6 +36,7 @@ function Form ( props )
 
   return (
         
+      <form onSubmit={handleSubmit}>
       <Grid container className="todo-input">
         <Grid item>
           <TextField
@@ -50,18 +51,18 @@ function Form ( props )
         <Grid item>
           <Box pl={1}>
             <Button
+              type="submit"
               className="todo-add-btn"
               disabled={name.length === 0}
               variant="contained"
               color="primary"
-              onClick={handleSubmit}
             >
               Add
             </Button>
           </Box>
         </Grid>
         </Grid>
- 
+      </form>
   );
 }
 
