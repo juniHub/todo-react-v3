@@ -48,19 +48,20 @@ export default function Todo(props) {
   const editButtonRef = useRef(null);
 
   const wasEditing = usePrevious( isEditing );
-  const labelUpdate = "Do you like to update " + props.name.substr( 0, 10 ) + "...?";
+  const labelUpdate = "Do you like to update " + props.name.slice( 0, 10 ) + "...?";
  
 
   const [ show, setShow ] = useState( false );
   
-  const initialColor = () => String(window.localStorage.getItem('color')) || '#ffd803';
+  const colorKey = `color-${props.id}`;
+  const initialColor = () => window.localStorage.getItem(colorKey) || '#ffd803';
  
   const [color, setColor] = useState(initialColor);
 
   useEffect(() =>{
 
-    window.localStorage.setItem('color', color)
-  }, [color])
+    window.localStorage.setItem(colorKey, color)
+  }, [colorKey, color])
   
 
 
@@ -164,8 +165,8 @@ export default function Todo(props) {
        
             <Tooltip title="showColor/unShowColor" placement="top">
                    <IconButton size="medium" style={{ color: 'purple' }}
-                    ><PaletteIcon onClick={() => 
-                  setShow( !show ) } /></IconButton>
+                    onClick={() => setShow( !show )}
+                    ><PaletteIcon /></IconButton>
             </Tooltip>
             
              <Tooltip title="completed/uncompleted" placement="top">
@@ -178,10 +179,11 @@ export default function Todo(props) {
               </Tooltip>
 
              <Tooltip title="edit" placement="top">
-                   <IconButton style={{color: 'teal'}} >
+                   <IconButton style={{color: 'teal'}}
+                    onClick={() => setEditing(true)}
+                    ref={editButtonRef}>
                   
-                   <EditIcon onClick={() => setEditing(true)}
-                  ref={editButtonRef} />
+                   <EditIcon />
                     
               </IconButton>
               
@@ -189,8 +191,9 @@ export default function Todo(props) {
             
              <Tooltip title="delete" placement="top">
 
-                  <IconButton style={{color: 'red'}}>
-                  <DeleteIcon onClick={ () => props.removeTodo( props.id ) } />
+                  <IconButton style={{color: 'red'}}
+                    onClick={ () => props.removeTodo( props.id ) }>
+                  <DeleteIcon />
                              
             </IconButton>
             
